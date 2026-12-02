@@ -8,4 +8,4 @@ Site vitrine de Sellio (Next.js, déployé sur Vercel).
 - `public/logos/` : logos réels (copiés du dashboard).
 - `public/videos/` : déposer ici `sellio-presentation-web.mp4` + `sellio-presentation-poster.jpg`.
 
-Variable optionnelle sur Vercel : `NEXT_PUBLIC_APP_URL` (par défaut https://sellio-dashboard.vercel.app).
+Variable optionnelle sur Vercel : `NEXT_PUBLIC_APP_URL` (par défaut https://app.sellioagency.com).
