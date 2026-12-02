@@ -26,7 +26,7 @@ export default function Problems({ t }) {
         <Reveal className="switch" delay={100}>
           <button className={!after ? 'is-on' : ''} onClick={() => setAfter(false)}>{t.before}</button>
           <button className={after ? 'is-on' : ''} onClick={() => setAfter(true)}>{t.after}</button>
-          <span className="switch__thumb" style={{ transform: `translateX(${after ? '100%' : '0'})` }} />
+          <span className="switch__thumb" style={{ '--x': after ? 1 : 0 }} />
         </Reveal>
 
         <div className="problems">

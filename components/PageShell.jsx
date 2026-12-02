@@ -1,16 +1,18 @@
-import { fr } from '@/lib/content/fr';
+import { CONTENT, LOCALES } from '@/lib/i18n';
 import Header from './Header';
 import Footer, { FloatingSupport } from './Footer';
 
-/** Header + footer + support button shared by every page. */
-export default function PageShell({ children }) {
+/** Header + footer + support button shared by every page, in the page's language and direction. */
+export default function PageShell({ locale = 'fr', path = '', children }) {
+  const h = CONTENT[locale].home;
+  const L = LOCALES[locale];
   return (
-    <>
-      <Header t={fr.nav} />
+    <div lang={L.lang} dir={L.dir} className={`site site--${L.dir}`}>
+      <Header t={h.nav} locale={locale} path={path} />
       <main>{children}</main>
-      <Footer t={fr.footer} nav={fr.nav} />
-      <FloatingSupport label={fr.floating} />
-    </>
+      <Footer t={h.footer} nav={h.nav} locale={locale} />
+      <FloatingSupport label={h.floating} />
+    </div>
   );
 }
 

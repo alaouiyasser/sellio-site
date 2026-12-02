@@ -44,7 +44,7 @@ export default function Icon({ name, size = 20, stroke = 2, className, style }) 
     <svg
       xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24"
       fill="none" stroke="currentColor" strokeWidth={stroke} strokeLinecap="round" strokeLinejoin="round"
-      className={className} style={style} aria-hidden="true"
+      className={`i-${name}${className ? ` ${className}` : ''}`} style={style} aria-hidden="true"
     >
       {parts.map((d, i) => {
         if (d.startsWith('C')) {

@@ -5,7 +5,6 @@ import Reveal from './Reveal';
 import { PLATFORMS } from './Marquee';
 import { SIGNUP_URL } from '@/lib/site';
 
-const NICHES = ['Parfums', 'Mode', 'Montres et bijoux', 'Beauté', 'Maison', 'Pièces auto'];
 
 function SiteVisual() {
   return (
@@ -25,14 +24,14 @@ function SiteVisual() {
   );
 }
 
-function StoreVisual() {
+function StoreVisual({ niches }) {
   return (
     <div className="paths__visual">
       <div className="browser">
         <div className="browser__bar"><span /><span /><span /></div>
         <div className="browser__body">
           <div className="sk sk--hero"><Icon name="image" size={26} /></div>
-          <div className="niches">{NICHES.map((n, i) => <span key={n} style={{ '--i': i }}>{n}</span>)}</div>
+          <div className="niches">{niches.map((n, i) => <span key={n} style={{ '--i': i }}>{n}</span>)}</div>
           <div className="sk-grid">{[0, 1, 2].map((i) => <div key={i} className="sk sk--card" style={{ '--i': i }} />)}</div>
         </div>
       </div>
@@ -62,9 +61,9 @@ export default function Paths({ t }) {
             <h3>{block.title}</h3>
             <p>{block.text}</p>
             <ul className="ticks">{block.points.map((p) => <li key={p}><Icon name="check" size={16} stroke={3} /> {p}</li>)}</ul>
-            <a href={SIGNUP_URL} className="btn btn--primary">{tab === 0 ? 'Connecter mon site' : 'Créer ma boutique'} <Icon name="arrowRight" size={16} /></a>
+            <a href={SIGNUP_URL} className="btn btn--primary">{tab === 0 ? t.ctaSite : t.ctaStore} <Icon name="arrowRight" size={16} /></a>
           </div>
-          {tab === 0 ? <SiteVisual /> : <StoreVisual />}
+          {tab === 0 ? <SiteVisual /> : <StoreVisual niches={t.niches} />}
         </div>
       </div>
     </section>

@@ -3,7 +3,7 @@ import Icon from './Icon';
 import Reveal from './Reveal';
 import { useInView, useCountUp, dh } from './hooks';
 
-function Row({ r, i, start, max }) {
+function Row({ r, i, start, max, cur }) {
   const v = useCountUp(Math.abs(r.value), start, 1200 + i * 120);
   const width = `${(Math.abs(r.value) / max) * 100}%`;
   const cls = r.kind === 'result' ? 'wf__row--result' : r.kind === 'total' ? 'wf__row--total' : '';
@@ -11,7 +11,7 @@ function Row({ r, i, start, max }) {
     <div className={`wf__row ${cls}`} style={{ '--i': i }}>
       <span className="wf__label">{r.label}</span>
       <span className="wf__bar"><span style={{ width: start ? width : 0 }} /></span>
-      <span className="wf__value">{r.value < 0 ? '− ' : ''}{dh(v)} DH</span>
+      <span className="wf__value" dir="ltr">{r.value < 0 ? '− ' : ''}{dh(v)} {cur}</span>
     </div>
   );
 }
@@ -35,7 +35,7 @@ export default function Profit({ t }) {
             <strong>{t.product}</strong>
             <span className="pill">{t.demo}</span>
           </div>
-          {t.rows.map((r, i) => <Row key={r.label} r={r} i={i} start={inView} max={max} />)}
+          {t.rows.map((r, i) => <Row key={r.label} r={r} i={i} start={inView} max={max} cur={t.cur || 'DH'} />)}
         </div>
       </div>
     </section>

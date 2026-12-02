@@ -1,6 +1,7 @@
 import Logo from './Logo';
 import Icon from './Icon';
 import { SIGNUP_URL, SUPPORT_WA } from '@/lib/site';
+import { link } from '@/lib/i18n';
 
 export function FinalCta({ t }) {
   return (
@@ -29,23 +30,23 @@ export function FloatingSupport({ label }) {
   );
 }
 
-export default function Footer({ t, nav }) {
+export default function Footer({ t, nav, locale = 'fr' }) {
   return (
     <footer className="footer">
       <div className="container footer__grid">
         <div>
-          <Logo light size={24} />
+          <span dir="ltr"><Logo light size={24} /></span>
           <p>{t.tagline}</p>
         </div>
         <div>
           <h4>{t.product}</h4>
-          <a href="/#fonctionnalites">{nav.features}</a>
-          <a href="/#boutique">{nav.store}</a>
-          <a href="/tarifs">{nav.pricing}</a>
+          <a href={link(locale, '', '#fonctionnalites')}>{nav.features}</a>
+          <a href={link(locale, '', '#boutique')}>{nav.store}</a>
+          <a href={link(locale, '/tarifs')}>{nav.pricing}</a>
         </div>
         <div>
           <h4>{t.help}</h4>
-          <a href="/faq">{nav.faq}</a>
+          <a href={link(locale, '/faq')}>{nav.faq}</a>
           <a href={SUPPORT_WA} target="_blank" rel="noopener noreferrer">{t.contact}</a>
           <a href={SIGNUP_URL}>{nav.signup}</a>
         </div>

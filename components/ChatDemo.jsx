@@ -45,7 +45,7 @@ export default function ChatDemo({ t }) {
   }, [reduced]);
 
   return (
-    <div className="phone" aria-label="Exemple de conversation WhatsApp envoyée par Sellio">
+    <div className="phone" aria-label={t.aria}>
       <div className="phone__notch" />
       <div className="wa">
         <div className="wa__top">
