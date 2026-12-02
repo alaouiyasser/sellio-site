@@ -473,7 +473,6 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 .ticks--small li { align-items: flex-start; font-weight: 400; color: var(--muted); font-size: 15px; }
 .ticks--small svg { width: 18px; height: 18px; margin-top: 3px; }
 @media (max-width: 760px) { .sec-blocks { grid-template-columns: 1fr; } .faq__q { font-size: 16px; padding: 16px; } .faq__a p { padding: 0 16px 16px; } }
-.todo { background: #FDECEC; color: #E5484D; font-weight: 700; padding: 0 6px; border-radius: 4px; }
 
 /* ───────────── Languages + RTL ───────────── */
 .langs { display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--blue-50); margin-inline-end: 6px; }

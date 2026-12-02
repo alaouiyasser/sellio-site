@@ -5,15 +5,10 @@ import { LEGAL, SUPPORT_PHONE } from '@/lib/legal-identity';
 
 const VALUES = { ...LEGAL, phone: SUPPORT_PHONE };
 
-/** Replaces {field} tokens with the publisher's identity; a missing field shows « À compléter ». */
-function fill(text) {
-  return text.split(/(\{\w+\})/g).map((part, i) => {
-    const m = part.match(/^\{(\w+)\}$/);
-    if (!m) return part;
-    const v = VALUES[m[1]];
-    return v ? <span key={i}>{v}</span> : <mark key={i} className="todo">À compléter</mark>;
-  });
-}
+const tokens = (text) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]);
+/** A paragraph is shown only once every identity field it uses is filled in lib/legal-identity.js. */
+const ready = (text) => tokens(text).every((k) => typeof VALUES[k] === 'string' && VALUES[k].trim() !== '');
+const fill = (text) => text.replace(/\{(\w+)\}/g, (_, k) => VALUES[k]);
 
 export default function LegalDoc({ doc }) {
   return (
@@ -22,12 +17,16 @@ export default function LegalDoc({ doc }) {
       <section className="section section--top0">
         <div className="container container--prose">
           <article className="card prose">
-            {doc.sections.map((s) => (
-              <Reveal as="section" key={s.h}>
-                <h2>{s.h}</h2>
-                {s.p.map((p) => <p key={p.slice(0, 40)}>{fill(p)}</p>)}
-              </Reveal>
-            ))}
+            {doc.sections.map((s) => {
+              const paras = s.p.filter(ready);
+              if (!paras.length) return null;
+              return (
+                <Reveal as="section" key={s.h}>
+                  <h2>{s.h}</h2>
+                  {paras.map((p) => <p key={p.slice(0, 40)}>{fill(p)}</p>)}
+                </Reveal>
+              );
+            })}
             <p className="prose__sign">Sellio</p>
           </article>
         </div>
