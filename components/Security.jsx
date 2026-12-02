@@ -32,6 +32,11 @@ export default function Security({ t }) {
             </Reveal>
           ))}
         </div>
+        {t.more && (
+          <div className="sec-more">
+            <a href="/securite" className="btn btn--outline-light">{t.more} <Icon name="arrowRight" size={16} /></a>
+          </div>
+        )}
       </div>
     </section>
   );

@@ -49,6 +49,12 @@ export default function Footer({ t, nav }) {
           <a href={SUPPORT_WA} target="_blank" rel="noopener noreferrer">{t.contact}</a>
           <a href={SIGNUP_URL}>{nav.signup}</a>
         </div>
+        <div>
+          <h4>{t.legal}</h4>
+          <a href="/securite">{t.security}</a>
+          <a href="/cgu">{t.terms}</a>
+          <a href="/confidentialite">{t.privacy}</a>
+        </div>
       </div>
       <div className="container footer__bottom">© {new Date().getFullYear()} {t.rights}</div>
     </footer>
