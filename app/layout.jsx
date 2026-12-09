@@ -1,5 +1,6 @@
 import { Poppins, Inter, Cairo } from 'next/font/google';
 import './globals.css';
+import MetaPixel from '../components/MetaPixel';
 
 const poppins = Poppins({ subsets: ['latin'], weight: ['500', '600', '700', '800'], variable: '--font-poppins', display: 'swap' });
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
@@ -26,7 +27,10 @@ export const viewport = { themeColor: '#1800AD' };
 export default function RootLayout({ children }) {
   return (
     <html lang="fr" className={`${poppins.variable} ${inter.variable} ${cairo.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <MetaPixel />
+      </body>
     </html>
   );
 }
