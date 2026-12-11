@@ -3,7 +3,7 @@ import { useState } from 'react';
 import Icon from './Icon';
 import Reveal from './Reveal';
 import { PLATFORMS } from './Marquee';
-import { SIGNUP_URL } from '@/lib/site';
+import SignupLink from './SignupLink';
 
 
 function SiteVisual() {
@@ -61,7 +61,7 @@ export default function Paths({ t }) {
             <h3>{block.title}</h3>
             <p>{block.text}</p>
             <ul className="ticks">{block.points.map((p) => <li key={p}><Icon name="check" size={16} stroke={3} /> {p}</li>)}</ul>
-            <a href={SIGNUP_URL} className="btn btn--primary">{tab === 0 ? t.ctaSite : t.ctaStore} <Icon name="arrowRight" size={16} /></a>
+            <SignupLink className="btn btn--primary">{tab === 0 ? t.ctaSite : t.ctaStore} <Icon name="arrowRight" size={16} /></SignupLink>
           </div>
           {tab === 0 ? <SiteVisual /> : <StoreVisual niches={t.niches} />}
         </div>

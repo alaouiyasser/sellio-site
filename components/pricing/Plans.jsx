@@ -1,6 +1,6 @@
 import Icon from '../Icon';
 import Reveal from '../Reveal';
-import { SIGNUP_URL } from '@/lib/site';
+import SignupLink from '../SignupLink';
 
 export default function Plans({ t, soon }) {
   return (
@@ -24,9 +24,9 @@ export default function Plans({ t, soon }) {
         <ul className="plan__conditions">
           {t.conditions.map((c) => <li key={c}>{c}</li>)}
         </ul>
-        <a href={`${SIGNUP_URL}?plan=demarrage`} className="btn btn--primary btn--lg plan__cta">
+        <SignupLink className="btn btn--primary btn--lg plan__cta">
           {t.cta} <Icon name="arrowRight" size={18} />
-        </a>
+        </SignupLink>
       </Reveal>
       <div className="plans__soon">
         {soon.plans.map((p, i) => (
