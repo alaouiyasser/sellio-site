@@ -2,7 +2,8 @@
 import { useEffect, useState } from 'react';
 import Logo from './Logo';
 import Icon from './Icon';
-import { SIGNUP_URL, LOGIN_URL } from '@/lib/site';
+import { LOGIN_URL } from '@/lib/site';
+import SignupLink from './SignupLink';
 import { LOCALES, link } from '@/lib/i18n';
 
 export default function Header({ t, locale = 'fr', path = '' }) {
@@ -37,7 +38,7 @@ export default function Header({ t, locale = 'fr', path = '' }) {
             ))}
           </div>
           <a href={LOGIN_URL} className="btn btn--ghost btn--sm">{t.login}</a>
-          <a href={SIGNUP_URL} className="btn btn--primary btn--sm">{t.signup}</a>
+          <SignupLink className="btn btn--primary btn--sm">{t.signup}</SignupLink>
           <button className="header__burger" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>
             <Icon name={open ? 'x' : 'menu'} size={22} />
           </button>
@@ -49,7 +50,7 @@ export default function Header({ t, locale = 'fr', path = '' }) {
         <div className="langs langs--mobile">
           {langs.map((l) => <a key={l.k} href={l.href} className={l.k === locale ? 'is-on' : ''}>{l.label}</a>)}
         </div>
-        <a href={SIGNUP_URL} className="btn btn--primary">{t.signup}</a>
+        <SignupLink className="btn btn--primary">{t.signup}</SignupLink>
       </div>
     </header>
   );

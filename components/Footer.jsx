@@ -1,6 +1,7 @@
 import Logo from './Logo';
 import Icon from './Icon';
-import { SIGNUP_URL, SUPPORT_WA } from '@/lib/site';
+import { SUPPORT_WA } from '@/lib/site';
+import SignupLink from './SignupLink';
 import { link } from '@/lib/i18n';
 
 export function FinalCta({ t }) {
@@ -11,7 +12,7 @@ export function FinalCta({ t }) {
         <h2>{t.title}</h2>
         <p>{t.sub}</p>
         <div className="hero__ctas hero__ctas--center">
-          <a href={SIGNUP_URL} className="btn btn--yellow btn--lg">{t.main} <Icon name="arrowRight" size={18} /></a>
+          <SignupLink className="btn btn--yellow btn--lg">{t.main} <Icon name="arrowRight" size={18} /></SignupLink>
           <a href={SUPPORT_WA} className="btn btn--outline-light btn--lg" target="_blank" rel="noopener noreferrer">
             <Icon name="message" size={18} /> {t.support}
           </a>
@@ -48,7 +49,7 @@ export default function Footer({ t, nav, locale = 'fr' }) {
           <h4>{t.help}</h4>
           <a href={link(locale, '/faq')}>{nav.faq}</a>
           <a href={SUPPORT_WA} target="_blank" rel="noopener noreferrer">{t.contact}</a>
-          <a href={SIGNUP_URL}>{nav.signup}</a>
+          <SignupLink>{nav.signup}</SignupLink>
         </div>
         <div>
           <h4>{t.legal}</h4>

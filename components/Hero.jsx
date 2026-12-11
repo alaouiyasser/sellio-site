@@ -1,6 +1,6 @@
 import ChatDemo from './ChatDemo';
 import Icon from './Icon';
-import { SIGNUP_URL } from '@/lib/site';
+import SignupLink from './SignupLink';
 
 const CHIP_ICONS = ['mic', 'clock', 'truck'];
 
@@ -20,9 +20,9 @@ export default function Hero({ t, chat }) {
           </h1>
           <p className="hero__sub load-in" style={{ '--d': '160ms' }}>{t.sub}</p>
           <div className="hero__ctas load-in" style={{ '--d': '240ms' }}>
-            <a href={SIGNUP_URL} className="btn btn--primary btn--lg">
+            <SignupLink className="btn btn--primary btn--lg">
               {t.ctaMain} <Icon name="arrowRight" size={18} />
-            </a>
+            </SignupLink>
             <a href="#demo" className="btn btn--outline btn--lg">
               <Icon name="play" size={16} /> {t.ctaDemo}
             </a>
