@@ -16,6 +16,8 @@ jobs:
           node-version: 22
       # No lockfile in this repo yet: same install as Vercel.
       - run: npm install --no-audit --no-fund
+      - name: Tests (blocking)
+        run: node --test lib/*.test.mjs
       - name: Build (blocking)
         env:
           NEXT_TELEMETRY_DISABLED: '1'

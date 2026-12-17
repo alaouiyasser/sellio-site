@@ -1,0 +1,11 @@
+{
+  "_note": "Fallback when GET /api/billing/prices cannot be read at build time. Same values as billing_settings at launch (docs/sql/2027-01-xx-modular-billing.sql and 2027-01-xx-billing-kpi.sql in the API repo). siteWelcomeOrders is the launch welcome offer (« Offre de lancement »), not served by the API.",
+  "plans": { "essentiel": 50, "site_flat": 189, "site_pct_rate": 0.005 },
+  "siteCommissionRate": 0.005,
+  "aiConfirmationPriceDh": 2.1,
+  "actionPriceDh": 0.2,
+  "minRecharge": { "site_commission": 50, "ai_confirmation": 50, "actions": 50 },
+  "actionCosts": { "carrier_push": 1 },
+  "graceDays": 3,
+  "siteWelcomeOrders": 10
+}

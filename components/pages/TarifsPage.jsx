@@ -3,12 +3,19 @@ import PageShell from '../PageShell';
 import { FinalCta } from '../Footer';
 import Reveal from '../Reveal';
 import Icon from '../Icon';
-import VideoBlock from '../VideoBlock';
-import Plans from '../pricing/Plans';
+import Plans, { Options } from '../pricing/Plans';
 import Calculator from '../pricing/Calculator';
+import { getPrices, priceTokens, fillPrices } from '@/lib/prices';
 
-export default function TarifsPage({ locale = 'fr' }) {
+/** Prices are read once at build time (lib/prices.js) and put in every text of the page. */
+export async function tarifsContent(locale) {
+  const prices = await getPrices();
   const t = CONTENT[locale].tarifs;
+  return { prices, t: fillPrices(t, priceTokens(prices, t.calc.cur || 'DH')) };
+}
+
+export default async function TarifsPage({ locale = 'fr' }) {
+  const { prices, t } = await tarifsContent(locale);
   return (
     <PageShell locale={locale} path="/tarifs">
         <section className="hero hero--page">
@@ -19,20 +26,13 @@ export default function TarifsPage({ locale = 'fr' }) {
               <h1 className="load-in" style={{ '--d': '80ms' }}>{t.hero.title}</h1>
               <p className="load-in" style={{ '--d': '160ms' }}>{t.hero.sub}</p>
             </div>
-            <Plans t={t.demarrage} soon={t.soon} />
+            <Plans t={t.plans} />
           </div>
         </section>
 
-        <section className="section section--tight">
-          <div className="container container--narrow">
-            <Reveal className="section__head"><h2>{t.video.title}</h2></Reveal>
-            <Reveal delay={100}>
-              <VideoBlock src="/videos/sellio-demarrage-web.mp4" poster="/videos/sellio-demarrage-poster.jpg" label={t.video.label} />
-            </Reveal>
-          </div>
-        </section>
+        <Options t={t.options} />
 
-        <Calculator t={t.calc} />
+        <Calculator t={t.calc} prices={prices} />
 
         <section className="section">
           <div className="container">
@@ -64,6 +64,7 @@ export default function TarifsPage({ locale = 'fr' }) {
                 </Reveal>
               ))}
             </div>
+            <Reveal><p className="notes__refund">{t.notes.refund}</p></Reveal>
           </div>
         </section>
 
