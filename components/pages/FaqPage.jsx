@@ -3,9 +3,11 @@ import PageShell, { PageHead } from '../PageShell';
 import FaqList from '../FaqList';
 import Icon from '../Icon';
 import { SUPPORT_WA } from '@/lib/site';
+import { getPrices, priceTokens, fillPrices } from '@/lib/prices';
 
-export default function FaqPage({ locale = 'fr' }) {
-  const t = CONTENT[locale].faq;
+export default async function FaqPage({ locale = 'fr' }) {
+  // Billing answers carry the prices read at build time (lib/prices.js).
+  const t = fillPrices(CONTENT[locale].faq, priceTokens(await getPrices(), locale === 'ar' ? 'درهم' : 'DH'));
   // FAQPage structured data, from the same texts as the page.
   const jsonLd = {
     '@context': 'https://schema.org',
