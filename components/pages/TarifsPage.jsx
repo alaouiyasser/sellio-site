@@ -7,10 +7,12 @@ import Plans, { Options } from '../pricing/Plans';
 import Calculator from '../pricing/Calculator';
 import { getPrices, priceTokens, fillPrices } from '@/lib/prices';
 
-/** Prices are read once at build time (lib/prices.js) and put in every text of the page. */
+/** Prices come from the API (lib/prices.js, read again every 5 minutes) and are put in every text of the page. */
 export async function tarifsContent(locale) {
   const prices = await getPrices();
-  const t = CONTENT[locale].tarifs;
+  const base = CONTENT[locale].tarifs;
+  // « Confirmatrices » only with the seat prices the API serves (never an invented price).
+  const t = prices.team ? base : { ...base, options: { ...base.options, items: base.options.items.filter((o) => o.key !== 'team') } };
   return { prices, t: fillPrices(t, priceTokens(prices, t.calc.cur || 'DH')) };
 }
 
