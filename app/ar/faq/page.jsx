@@ -1,6 +1,9 @@
 import FaqPage from '@/components/pages/FaqPage';
 import { CONTENT } from '@/lib/i18n';
 
+// Prices are read again from the API every 5 minutes (lib/prices.js REVALIDATE_S): a change in the founder admin shows here by itself.
+export const revalidate = 300;
+
 const t = CONTENT.ar.faq;
 export const metadata = { title: t.meta.title, description: t.meta.description, alternates: { canonical: '/ar/faq' } };
 
