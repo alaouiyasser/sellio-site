@@ -1,10 +1,6 @@
-import { Poppins, Inter, Cairo } from 'next/font/google';
 import './globals.css';
+import { FONT_CLASSES } from './fonts';
 import MetaPixel from '../components/MetaPixel';
-
-const poppins = Poppins({ subsets: ['latin'], weight: ['500', '600', '700', '800'], variable: '--font-poppins', display: 'swap' });
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
-const cairo = Cairo({ subsets: ['arabic', 'latin'], weight: ['400', '600', '700', '800'], variable: '--font-arabic', display: 'swap' });
 
 export const metadata = {
   metadataBase: new URL('https://www.sellioagency.com'),
@@ -26,7 +22,7 @@ export const viewport = { themeColor: '#1800AD' };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="fr" className={`${poppins.variable} ${inter.variable} ${cairo.variable}`}>
+    <html lang="fr" className={FONT_CLASSES}>
       <body>
         {children}
         <MetaPixel />
