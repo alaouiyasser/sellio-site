@@ -13,7 +13,7 @@ const fill = (text) => text.replace(/\{(\w+)\}/g, (_, k) => VALUES[k]);
 export default function LegalDoc({ doc }) {
   return (
     <PageShell>
-      <PageHead title={doc.title} sub={`Dernière mise à jour : ${UPDATED}`} small />
+      <PageHead title={doc.title} sub={`Dernière mise à jour : ${doc.updated || UPDATED}`} small />
       <section className="section section--top0">
         <div className="container container--prose">
           <article className="card prose">
